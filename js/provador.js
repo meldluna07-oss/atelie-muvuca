@@ -4,7 +4,7 @@
 (function () {
     "use strict";
 
-var pastaAssets = "assets-img-provador/";
+    var pastaAssets = "assets-img-provador/";
 
     document.addEventListener("DOMContentLoaded", function () {
         var AvatarConstrutor = window.MuvucaAvatar;
@@ -41,6 +41,12 @@ var pastaAssets = "assets-img-provador/";
                     img = document.createElement("img");
                     img.src = pastaAssets + pecaAtiva.arquivo;
                     img.alt = pecaAtiva.nome;
+                    img.classList.add("peca-vestida", "peca-" + categoria);
+
+                    if (pecaAtiva.arquivo.indexOf("TopAzul") === 0) {
+                        img.classList.add("peca-top-curto");
+                    }
+
                     conteiner.appendChild(img);
                 }
             });

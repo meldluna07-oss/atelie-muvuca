@@ -36,7 +36,6 @@ h1, h2, h3 {
   letter-spacing: -0.5px;
 }
 
-/* FOCO VISÍVEL PARA NAVEGAÇÃO POR TECLADO (WCAG) */
 a:focus-visible,
 button:focus-visible,
 select:focus-visible {
@@ -238,8 +237,8 @@ select:focus-visible {
 
 .stage-manequim {
   position: relative;
-  width: 280px;
-  height: 440px;
+  width: 320px;
+  height: 500px;
   margin: 0 auto;
   background-color: #ffffff;
   border: 3px dashed var(--cor-primaria);
@@ -247,9 +246,7 @@ select:focus-visible {
   overflow: hidden;
 }
 
-.camada-base,
-.camada-sobreposta,
-.camada-sobreposta img {
+.camada-base {
   position: absolute;
   top: 0;
   left: 0;
@@ -259,28 +256,87 @@ select:focus-visible {
 }
 
 .camada-sobreposta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
-.z-corpo        { z-index: 1; }
-.z-bottom       { z-index: 2; }
-.z-top          { z-index: 3; }
-.z-sobreposicao { z-index: 4; }
-.z-acessorio    { z-index: 5; }
-
-.status-look {
-  width: 100%;
-  max-width: 520px;
-  font-weight: bold;
-  font-size: 0.92rem;
-  margin-top: 0.85rem;
-  padding: 0.6rem 0.85rem;
-  background-color: #ffffff;
-  border: 2px solid var(--cor-borda);
-  box-shadow: var(--sombra-pequena);
-  color: var(--cor-primaria-escura);
+/* Base comum para todas as roupas */
+.peca-vestida {
+  position: absolute;
+  left: 61%;
+  transform: translateX(-50%);
+  height: auto;
 }
 
+/* --- PARTES DE CIMA (Ajustadas por modelagem) --- */
+/* Regata sem mangas (mais estreita, só largura do tronco) */
+.peca-vestida[src*="RegataAlcinha.png"] {
+  top: 22.5%;
+  width: 27%;
+}
+
+/* Tops curtos / amarrados */
+.peca-vestida[src*="TopAzulAmarrado.png"],
+.peca-vestida[src*="TopAzulDesamarrado.png"] {
+  top: 22.5%;
+  width: 34%;
+}
+
+.peca-vestida[src*="TopAzulSoltinho.png"] {
+  top: 22.5%;
+  width: 36%;
+}
+
+/* Camisas e camiseta com mangas (precisam cobrir tronco + ombros/mangas) */
+.peca-vestida[src*="CamisaGolaFrufru.png"] {
+  top: 21.5%;
+  width: 44%;
+}
+
+.peca-vestida[src*="CamisaAzuleAmarela.png"],
+.peca-vestida[src*="CamisaPreta.png"],
+.peca-vestida[src*="CamisetaRenda.png"] {
+  top: 21.5%;
+  width: 45%;
+}
+
+/* --- SOBREPOSIÇÃO --- */
+.peca-vestida[src*="KimonoVerde.png"] {
+  top: 21%;
+  left: 59%;
+  width: 54%;
+}
+
+/* --- PARTES DE BAIXO --- */
+/* Bermudão (mais reto e comprido) */
+.peca-vestida[src*="Bermudao.png"] {
+  top: 38.5%;
+  width: 33%;
+}
+
+/* Saias */
+.peca-vestida[src*="SaiaAzuleAmarela.png"],
+.peca-vestida[src*="SaiaBabado.png"] {
+  top: 38.5%;
+  width: 37%;
+}
+
+.peca-vestida[src*="SaiaRodadaAzul.png"] {
+  top: 38.5%;
+  width: 42%;
+}
+
+/* --- ACESSÓRIOS (Bolsas apoiadas no ombro direito da imagem) --- */
+.peca-vestida[src*="BolsaAzul.png"],
+.peca-vestida[src*="BolsaRosa.png"] {
+  top: 22%;
+  left: 71%;
+  width: 14%;
+}
 /* ARARA DE PEÇAS */
 .secao-arara {
   background-color: #ffffff;
@@ -365,6 +421,7 @@ select:focus-visible {
   transform: translate(-1px, -1px);
   box-shadow: var(--sombra-colagem);
 }
+
 /* ==========================================================================
    6. GALERIA POLAROID (CARROSSEL HORIZONTAL)
    ========================================================================== */
@@ -485,7 +542,6 @@ select:focus-visible {
 
   .btn-atalho,
   .btn-acao-home,
-  .btn-pele,
   .card-item-clique,
   .btn-limpar,
   .card-polaroid-item,
@@ -511,8 +567,8 @@ select:focus-visible {
   }
 
   .stage-manequim {
-    width: 320px;
-    height: 500px;
+    width: 400px;
+    height: 625px;
   }
 
   .grade-pecas-wireframe {
