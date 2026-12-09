@@ -26,91 +26,114 @@
     </ul>
   </nav>
 
-  <main class="area-principal">
-    
-    <h2>Monte seu Visual no Ateliê</h2>
-    <p class="instrucao-provador">Escolha o formato de corpo e o tom de pele do avatar e clique ou pressione Enter nas peças abaixo para vestir ou remover.</p>
+  <main class="area-principal area-provador-central">
 
+    <h2>Monte seu Visual no Ateliê</h2>
+    <p class="instrucao-provador">Selecione as peças do acervo abaixo para vestir ou remover do avatar. Você pode combinar parte de cima, parte de baixo, kimono e bolsa.</p>
+
+    <!-- PALCO CENTRALIZADO DO AVATAR -->
     <section class="secao-provador" aria-label="Manequim Virtual">
       <div class="stage-manequim" id="stageManequim">
-        
-        <svg id="svgCorpoAvatar" class="avatar-svg z-corpo" viewBox="0 0 200 380" role="img" aria-label="Silhueta do avatar no provador">
-          <circle id="peleCabeca" cx="100" cy="50" r="28" fill="#f4ecd8" stroke="#2c3e50" stroke-width="3" />
-          <path id="peleTronco" d="M70 85 L130 85 L120 220 L80 220 Z" fill="#f4ecd8" stroke="#2c3e50" stroke-width="3" />
-          <rect id="pelePernaEsq" x="78" y="220" width="18" height="140" fill="#f4ecd8" stroke="#2c3e50" stroke-width="3" />
-          <rect id="pelePernaDir" x="104" y="220" width="18" height="140" fill="#f4ecd8" stroke="#2c3e50" stroke-width="3" />
-        </svg>
-
+        <img src="assets-img-provador/avatar.svg" alt="Avatar base do provador virtual do Ateliê Muvuca" class="camada-base z-corpo">
         <div id="camadaBottom" class="camada-sobreposta z-bottom"></div>
         <div id="camadaTop" class="camada-sobreposta z-top"></div>
+        <div id="camadaSobreposicao" class="camada-sobreposta z-sobreposicao"></div>
         <div id="camadaAcessorio" class="camada-sobreposta z-acessorio"></div>
-
       </div>
-      
-      <p id="descricaoLookStatus" class="status-look" role="status" aria-live="polite">Avatar: Corpo Médio | Pele Clara | Selecione uma peça para vestir!</p>
+
+      <p id="descricaoLookStatus" class="status-look" role="status" aria-live="polite">Avatar pronto | Selecione uma peça para vestir!</p>
     </section>
 
-    <section class="secao-caracteristicas">
-      <h3>Características do Avatar</h3>
-      
-      <div class="grupo-controle-corpo">
-        <label for="selectTipoCorpo"><strong>Tipo de Corpo:</strong></label>
-        <select id="selectTipoCorpo" class="input-select">
-          <option value="medio">Médio / Neutro</option>
-          <option value="magro">Fino / Magro</option>
-          <option value="curvo">Curvilíneo / Mais Cheio</option>
-        </select>
-      </div>
-
-      <div class="grupo-controle-pele">
-        <p id="labelTomPele"><strong>Tom de Pele:</strong></p>
-        <div class="botoes-pele-grid" role="group" aria-labelledby="labelTomPele">
-          <button type="button" class="btn-pele pele-clara" data-cor="#f4ecd8" data-nome="Clara" aria-label="Pele Clara" aria-pressed="true"></button>
-          <button type="button" class="btn-pele pele-media" data-cor="#d0a785" data-nome="Média" aria-label="Pele Média" aria-pressed="false"></button>
-          <button type="button" class="btn-pele pele-escura" data-cor="#7d5236" data-nome="Escura" aria-label="Pele Escura" aria-pressed="false"></button>
-        </div>
-      </div>
-    </section>
-
+    <!-- ARARA COM AS 15 PEÇAS REAIS -->
     <section class="secao-arara">
-      <h3>Acervo de Peças (Selecione para Colocar no Corpo)</h3>
-      
-      <div class="grade-pecas-wireframe" id="gridArara">
-        
-        <button type="button" class="card-item-clique" data-nome="Blusa Curta" data-tipo="top" data-id="blusa" aria-pressed="false">
-          <svg class="preview-svg" viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M20 20 L80 20 L72 75 L28 75 Z" fill="#ff6b8b" stroke="#000" stroke-width="2" />
-          </svg>
-          <span>Blusa</span>
+      <h3>Acervo de Peças (Clique ou pressione Enter para vestir)</h3>
+
+      <h4 class="subtitulo-categoria">Partes de Cima &amp; Sobreposição</h4>
+      <div class="grade-pecas-wireframe">
+
+        <button type="button" class="card-item-clique" data-nome="Top Azul Amarrado" data-tipo="top" data-arquivo="TopAzulAmarrado.png" aria-pressed="false">
+          <img src="assets-img-provador/TopAzulAmarrado.png" alt="" class="preview-peca">
+          <span>Top Amarrado</span>
         </button>
 
-        <button type="button" class="card-item-clique" data-nome="Saia Plissada" data-tipo="bottom" data-id="saia" aria-pressed="false">
-          <svg class="preview-svg" viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M25 15 L75 15 L90 85 L10 85 Z" fill="#c782e8" stroke="#000" stroke-width="2" />
-          </svg>
-          <span>Saia</span>
+        <button type="button" class="card-item-clique" data-nome="Top Azul Desamarrado" data-tipo="top" data-arquivo="TopAzulDesamarrado.png" aria-pressed="false">
+          <img src="assets-img-provador/TopAzulDesamarrado.png" alt="" class="preview-peca">
+          <span>Top Desamarrado</span>
         </button>
 
-        <button type="button" class="card-item-clique" data-nome="Calça Jeans" data-tipo="bottom" data-id="calca" aria-pressed="false">
-          <svg class="preview-svg" viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M25 10 L75 10 L70 90 L53 90 L50 40 L47 40 L30 90 L25 90 Z" fill="#4cd137" stroke="#000" stroke-width="2" />
-          </svg>
-          <span>Calça</span>
+        <button type="button" class="card-item-clique" data-nome="Top Azul Soltinho" data-tipo="top" data-arquivo="TopAzulSoltinho.png" aria-pressed="false">
+          <img src="assets-img-provador/TopAzulSoltinho.png" alt="" class="preview-peca">
+          <span>Top Soltinho</span>
         </button>
 
-        <button type="button" class="card-item-clique" data-nome="Chapéu Bucket" data-tipo="acessorio" data-id="chapeu" aria-pressed="false">
-          <svg class="preview-svg" viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M15 60 Q50 45 85 60 Q50 75 15 60 Z" fill="#f7f06d" stroke="#000" stroke-width="2" />
-            <path d="M32 53 C32 25 68 25 68 53 Z" fill="#f7f06d" stroke="#000" stroke-width="2" />
-          </svg>
-          <span>Chapéu</span>
+        <button type="button" class="card-item-clique" data-nome="Regata de Alcinha" data-tipo="top" data-arquivo="RegataAlcinha.png" aria-pressed="false">
+          <img src="assets-img-provador/RegataAlcinha.png" alt="" class="preview-peca">
+          <span>Regata Alcinha</span>
         </button>
 
-        <button type="button" class="card-item-clique" data-nome="Vestido Y2K" data-tipo="top" data-id="vestido" aria-pressed="false">
-          <svg class="preview-svg" viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M30 10 L70 10 L65 40 L85 90 L15 90 L35 40 Z" fill="#00a8ff" stroke="#000" stroke-width="2" />
-          </svg>
-          <span>Vestido</span>
+        <button type="button" class="card-item-clique" data-nome="Camiseta de Renda" data-tipo="top" data-arquivo="CamisetaRenda.png" aria-pressed="false">
+          <img src="assets-img-provador/CamisetaRenda.png" alt="" class="preview-peca">
+          <span>Camiseta Renda</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Camisa Azul e Amarela" data-tipo="top" data-arquivo="CamisaAzuleAmarela.png" aria-pressed="false">
+          <img src="assets-img-provador/CamisaAzuleAmarela.png" alt="" class="preview-peca">
+          <span>Camisa Azul/Amarela</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Camisa Gola Frufru" data-tipo="top" data-arquivo="CamisaGolaFrufru.png" aria-pressed="false">
+          <img src="assets-img-provador/CamisaGolaFrufru.png" alt="" class="preview-peca">
+          <span>Camisa Frufru</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Camisa Preta" data-tipo="top" data-arquivo="CamisaPreta.png" aria-pressed="false">
+          <img src="assets-img-provador/CamisaPreta.png" alt="" class="preview-peca">
+          <span>Camisa Preta</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Kimono Verde" data-tipo="sobreposicao" data-arquivo="KimonoVerde.png" aria-pressed="false">
+          <img src="assets-img-provador/KimonoVerde.png" alt="" class="preview-peca">
+          <span>Kimono Verde</span>
+        </button>
+
+      </div>
+
+      <h4 class="subtitulo-categoria">Partes de Baixo</h4>
+      <div class="grade-pecas-wireframe">
+
+        <button type="button" class="card-item-clique" data-nome="Bermudão" data-tipo="bottom" data-arquivo="Bermudao.png" aria-pressed="false">
+          <img src="assets-img-provador/Bermudao.png" alt="" class="preview-peca">
+          <span>Bermudão</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Saia Azul e Amarela" data-tipo="bottom" data-arquivo="SaiaAzuleAmarela.png" aria-pressed="false">
+          <img src="assets-img-provador/SaiaAzuleAmarela.png" alt="" class="preview-peca">
+          <span>Saia Azul/Amarela</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Saia de Babado" data-tipo="bottom" data-arquivo="SaiaBabado.png" aria-pressed="false">
+          <img src="assets-img-provador/SaiaBabado.png" alt="" class="preview-peca">
+          <span>Saia Babado</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Saia Rodada Azul" data-tipo="bottom" data-arquivo="SaiaRodadaAzul.png" aria-pressed="false">
+          <img src="assets-img-provador/SaiaRodadaAzul.png" alt="" class="preview-peca">
+          <span>Saia Rodada Azul</span>
+        </button>
+
+      </div>
+
+      <h4 class="subtitulo-categoria">Acessórios</h4>
+      <div class="grade-pecas-wireframe">
+
+        <button type="button" class="card-item-clique" data-nome="Bolsa Azul" data-tipo="acessorio" data-arquivo="BolsaAzul.png" aria-pressed="false">
+          <img src="assets-img-provador/BolsaAzul.png" alt="" class="preview-peca">
+          <span>Bolsa Azul</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Bolsa Rosa" data-tipo="acessorio" data-arquivo="BolsaRosa.png" aria-pressed="false">
+          <img src="assets-img-provador/BolsaRosa.png" alt="" class="preview-peca">
+          <span>Bolsa Rosa</span>
         </button>
 
       </div>

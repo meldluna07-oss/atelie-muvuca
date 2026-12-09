@@ -1,72 +1,89 @@
 /*jslint browser: true, white: true, long: true, single: false, this: true */
-/*global window */
+/*global document, window */
 
 (function () {
     "use strict";
 
-    function Avatar(nome) {
-        this.nome = nome;
-        this.tomPele = "Clara";
-        this.corPeleHex = "#f4ecd8";
-        this.tipoCorpo = "medio";
-        this.pecasVestidas = {
-            acessorio: null,
-            bottom: null,
-            top: null
+var pastaAssets = "assets-img-provador/";
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var AvatarConstrutor = window.MuvucaAvatar;
+        var avatar;
+        var statusTexto = document.getElementById("descricaoLookStatus");
+        var cardsClique = document.querySelectorAll(".card-item-clique");
+        var btnLimparStage = document.getElementById("btnLimparStage");
+
+        var camadas = {
+            acessorio: document.getElementById("camadaAcessorio"),
+            bottom: document.getElementById("camadaBottom"),
+            sobreposicao: document.getElementById("camadaSobreposicao"),
+            top: document.getElementById("camadaTop")
         };
-    }
 
-    Avatar.prototype.setTomPele = function (nomeTom, hexCor) {
-        this.tomPele = nomeTom;
-        if (hexCor) {
-            this.corPeleHex = hexCor;
-        }
-    };
-
-    Avatar.prototype.setTipoCorpo = function (tipo) {
-        this.tipoCorpo = tipo;
-    };
-
-    Avatar.prototype.alternarPeca = function (tipo, idPeca, nomePeca) {
-        if (!this.pecasVestidas.hasOwnProperty(tipo)) {
+        if (!AvatarConstrutor || !statusTexto) {
             return;
         }
-        if (this.pecasVestidas[tipo] && this.pecasVestidas[tipo].id === idPeca) {
-            this.pecasVestidas[tipo] = null;
-        } else {
-            this.pecasVestidas[tipo] = {
-                id: idPeca,
-                nome: nomePeca
-            };
+
+        avatar = new AvatarConstrutor("Modelo Muvuca");
+
+        function renderizar() {
+            Object.keys(camadas).forEach(function (categoria) {
+                var conteiner = camadas[categoria];
+                var pecaAtiva = avatar.pecasVestidas[categoria];
+                var img;
+
+                if (!conteiner) {
+                    return;
+                }
+
+                conteiner.innerHTML = "";
+                if (pecaAtiva) {
+                    img = document.createElement("img");
+                    img.src = pastaAssets + pecaAtiva.arquivo;
+                    img.alt = pecaAtiva.nome;
+                    conteiner.appendChild(img);
+                }
+            });
+
+            cardsClique.forEach(function (card) {
+                var cat = card.getAttribute("data-tipo");
+                var arq = card.getAttribute("data-arquivo");
+                var vestida = Boolean(avatar.pecasVestidas[cat] && avatar.pecasVestidas[cat].arquivo === arq);
+
+                if (vestida) {
+                    card.classList.add("selecionado");
+                    card.setAttribute("aria-pressed", "true");
+                } else {
+                    card.classList.remove("selecionado");
+                    card.setAttribute("aria-pressed", "false");
+                }
+            });
+
+            statusTexto.textContent = avatar.obterStatus();
         }
-    };
 
-    Avatar.prototype.limpar = function () {
-        this.pecasVestidas.top = null;
-        this.pecasVestidas.bottom = null;
-        this.pecasVestidas.acessorio = null;
-    };
+        cardsClique.forEach(function (card) {
+            card.addEventListener("click", function () {
+                var tipo = card.getAttribute("data-tipo");
+                var arquivo = card.getAttribute("data-arquivo");
+                var nome = card.getAttribute("data-nome");
 
-    Avatar.prototype.obterStatus = function () {
-        var nomeCorpo = "Médio";
-        var vestidas;
-        var self = this;
+                if (!tipo || !arquivo) {
+                    return;
+                }
 
-        if (this.tipoCorpo === "magro") {
-            nomeCorpo = "Fino";
-        } else if (this.tipoCorpo === "curvo") {
-            nomeCorpo = "Curvilíneo";
+                avatar.alternarPeca(tipo, arquivo, nome);
+                renderizar();
+            });
+        });
+
+        if (btnLimparStage) {
+            btnLimparStage.addEventListener("click", function () {
+                avatar.limpar();
+                renderizar();
+            });
         }
 
-        vestidas = Object.keys(this.pecasVestidas).map(function (chave) {
-            return self.pecasVestidas[chave] ? self.pecasVestidas[chave].nome : null;
-        }).filter(Boolean);
-
-        if (vestidas.length === 0) {
-            return "Avatar: Corpo " + nomeCorpo + " | Pele " + this.tomPele + " | Nenhuma peça vestida";
-        }
-        return "Avatar: Corpo " + nomeCorpo + " | Pele " + this.tomPele + " | Vestindo: " + vestidas.join(", ");
-    };
-
-    window.MuvucaAvatar = Avatar;
+        renderizar();
+    });
 }());
