@@ -6,7 +6,7 @@
   <meta name="description" content="Galeria do Acervo Têxtil e Espaço Físico do Ateliê Muvuca da UTFPR">
   <title>Ateliê Muvuca - Galeria do Acervo</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/provador.js" defer></script>
+  <script src="js/carrossel.js" defer></script>
 </head>
 <body>
 
@@ -21,7 +21,7 @@
     <ul class="menu-atalhos">
       <li><a href="index.html" class="btn-atalho">Início</a></li>
       <li><a href="provador.html" class="btn-atalho">Provador Virtual</a></li>
-      <li><a href="galeria.html" class="btn-atalho ativo">Galeria do Acervo</a></li>
+      <li><a href="galeria.html" class="btn-atalho ativo" aria-current="page">Galeria do Acervo</a></li>
     </ul>
   </nav>
 
@@ -29,51 +29,47 @@
     
     <section class="secao-cabecalho-galeria">
       <h2>Acervo Cultural &amp; Espaço Muvuca</h2>
-      <p>Deslize para o lado para navegar pelas peças desfiladas e o espaço do ateliê!</p>
+      <p>Deslize para o lado ou use as setas laterais para navegar pelas roupas criadas para desfile e pelo espaço físico do ateliê!</p>
     </section>
 
-    <!-- CONTAINER DO CARROSSEL HORIZONTAL ESTILO NETFLIX -->
     <section class="container-carrossel-netflix" aria-label="Carrossel de Fotos do Acervo">
       
-      <!-- Botão Seta Esquerda -->
       <button type="button" class="seta-carrossel seta-esquerda" id="btnSetaEsq" aria-label="Rolar para esquerda">&lsaquo;</button>
       
-      <!-- Feed de Fotos Rolável na Horizontal -->
       <div class="feed-horizontal" id="feedGaleria">
         
         <figure class="card-polaroid-item">
-          <div class="fitinha-adesiva"></div>
+          <div class="fitinha-adesiva" aria-hidden="true"></div>
           <img src="assets/img/galeria-peca1.jpg" alt="Jaqueta jeans customizada com retalhos de tecido colorido e bordados artesanais">
-          <figcaption>Jaqueta Upcycling Muvuca</figcaption>
+          <figcaption>Jaqueta <i lang="en">Upcycling</i> Muvuca</figcaption>
         </figure>
 
         <figure class="card-polaroid-item rotacao-inversa">
-          <div class="fitinha-adesiva"></div>
-          <img src="assets/img/galeria-peca2.jpg" alt="Corset confeccionado a partir de reaproveitamento de tecidos e amarrações">
-          <figcaption>Corset Reaproveitado</figcaption>
+          <div class="fitinha-adesiva" aria-hidden="true"></div>
+          <img src="assets/img/galeria-peca2.jpg" alt="Corpete confeccionado a partir de reaproveitamento de tecidos e amarrações">
+          <figcaption>Corpete Reaproveitado</figcaption>
         </figure>
 
         <figure class="card-polaroid-item">
-          <div class="fitinha-adesiva"></div>
+          <div class="fitinha-adesiva" aria-hidden="true"></div>
           <img src="assets/img/galeria-espaco1.jpg" alt="Mesa de corte e modelagem com réguas de madeira e moldes de costura na Sala CB-006">
           <figcaption>Bancada de Modelagem (CB-006)</figcaption>
         </figure>
 
         <figure class="card-polaroid-item rotacao-inversa">
-          <div class="fitinha-adesiva"></div>
+          <div class="fitinha-adesiva" aria-hidden="true"></div>
           <img src="assets/img/galeria-espaco2.jpg" alt="Arara com peças de roupas produzidas no ateliê penduradas em cabides">
-          <figcaption>Arara de Peças Desfiladas</figcaption>
+          <figcaption>Arara de Peças do Desfile</figcaption>
         </figure>
 
         <figure class="card-polaroid-item">
-          <div class="fitinha-adesiva"></div>
+          <div class="fitinha-adesiva" aria-hidden="true"></div>
           <img src="assets/img/espaco-atelie.jpg" alt="Visão geral do espaço físico do ateliê Muvuca na UTFPR">
           <figcaption>Espaço Físico Muvuca</figcaption>
         </figure>
 
       </div>
 
-      <!-- Botão Seta Direita -->
       <button type="button" class="seta-carrossel seta-direita" id="btnSetaDir" aria-label="Rolar para direita">&rsaquo;</button>
 
     </section>
