@@ -263,7 +263,9 @@ select:focus-visible {
   overflow: hidden;
 }
 
-.camada-base {
+.camada-base,
+.camada-sobreposta,
+.camada-sobreposta img {
   position: absolute;
   top: 0;
   left: 0;
@@ -273,13 +275,15 @@ select:focus-visible {
 }
 
 .camada-sobreposta {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
 }
+
+.z-corpo        { z-index: 1; }
+.z-bottom       { z-index: 2; }
+.z-top          { z-index: 3; }
+.z-sobreposicao { z-index: 4; }
+.z-acessorio    { z-index: 5; }
+
 .status-look {
   background-color: var(--cor-amarelo-adesivo);
   padding: 0.75rem 1rem;
@@ -288,118 +292,6 @@ select:focus-visible {
   text-align: center;
 }
 
-/* Base comum para todas as roupas */
-.peca-vestida {
-  position: absolute;
-  left: 61%;
-  transform: translateX(-50%);
-  height: auto;
-}
-
-/* CARACTERISTICAS DO AVATAR */
-.secao-caracteristicas {
-  background-color: var(--cor-papel-kraft);
-  padding: 1rem;
-  border: 3px solid var(--cor-borda);
-  box-shadow: var(--sombra-colagem);
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.grupo-controle-pele {
-  text-align: center;
-}
-
-.botoes-pele-grid {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 0.5rem;
-}
-
-.btn-pele {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 3px solid var(--cor-borda);
-  cursor: pointer;
-  box-shadow: 2px 2px 0px #000;
-  transition: transform 0.2s ease;
-}
-
-.btn-pele:hover {
-  transform: scale(1.1);
-}
-
-.pele-clara-1  { background-color: #F0D4CB; }
-.pele-clara-2  { background-color: #EEC3B0; }
-.pele-media-1  { background-color: #CA8F71; }
-.pele-media-2  { background-color: #AB7651; }
-.pele-escura-1 { background-color: #834A2D; }
-.pele-escura-2 { background-color: #45230F; }
-
-.grupo-controle-olhos {
-  text-align: center;
-}
-
-.botoes-olhos-grid {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 0.5rem;
-}
-
-.btn-olhos {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 3px solid var(--cor-borda);
-  cursor: pointer;
-  box-shadow: 2px 2px 0px #000;
-  transition: transform 0.2s ease;
-}
-
-.btn-olhos:hover {
-  transform: scale(1.1);
-}
-
-.olhos-azuis  { background-color: #06509A; }
-.olhos-verdes  { background-color: #154200; }
-.olhos-castanhos  { background-color: #481B00; }
-.olhos-acinzentados  { background-color: #342F2C; }
-.olhos-pretos  { background-color: #000000; }
-
-.botoes-cabelo-grid {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 0.5rem;
-}
-
-.btn-cabelo {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 3px solid var(--cor-borda);
-  cursor: pointer;
-  box-shadow: 2px 2px 0px #000;
-  transition: transform 0.2s ease;
-}
-
-.btn-cabelo:hover {
-  transform: scale(1.1);
-}
-
-.cabelo-loiro  { background-color: #D9B263; }
-.cabelo-castanho  { background-color: #331A0E; }
-.cabelo-preto  { background-color: #000000; }
-.cabelo-ruivo  { background-color: #B44210; }
-.cabelo-vermelho  { background-color: #680011; }
-.cabelo-rosa  { background-color: #CB008A; }
-.cabelo-roxo  { background-color: #8D00CB; }
-.cabelo-azul  { background-color: #0035CB; }
-.cabelo-verde  { background-color: #18C6A6; }
 /* CARACTERISTICAS DO AVATAR */
 .secao-caracteristicas {
   background-color: var(--cor-papel-kraft);
@@ -505,72 +397,6 @@ select:focus-visible {
 .cabelo-azul  { background-color: #0035CB; }
 .cabelo-verde  { background-color: #18C6A6; }
 
-
-/* --- PARTES DE CIMA (Ajustadas por modelagem) --- */
-/* Regata sem mangas (mais estreita, só largura do tronco) */
-.peca-vestida[src*="RegataAlcinha.png"] {
-  top: 22.5%;
-  width: 27%;
-}
-
-/* Tops curtos / amarrados */
-.peca-vestida[src*="TopAzulAmarrado.png"],
-.peca-vestida[src*="TopAzulDesamarrado.png"] {
-  top: 22.5%;
-  width: 34%;
-}
-
-.peca-vestida[src*="TopAzulSoltinho.png"] {
-  top: 22.5%;
-  width: 36%;
-}
-
-/* Camisas e camiseta com mangas (precisam cobrir tronco + ombros/mangas) */
-.peca-vestida[src*="CamisaGolaFrufru.png"] {
-  top: 21.5%;
-  width: 44%;
-}
-
-.peca-vestida[src*="CamisaAzuleAmarela.png"],
-.peca-vestida[src*="CamisaPreta.png"],
-.peca-vestida[src*="CamisetaRenda.png"] {
-  top: 21.5%;
-  width: 45%;
-}
-
-/* --- SOBREPOSIÇÃO --- */
-.peca-vestida[src*="KimonoVerde.png"] {
-  top: 21%;
-  left: 59%;
-  width: 54%;
-}
-
-/* --- PARTES DE BAIXO --- */
-/* Bermudão (mais reto e comprido) */
-.peca-vestida[src*="Bermudao.png"] {
-  top: 38.5%;
-  width: 33%;
-}
-
-/* Saias */
-.peca-vestida[src*="SaiaAzuleAmarela.png"],
-.peca-vestida[src*="SaiaBabado.png"] {
-  top: 38.5%;
-  width: 37%;
-}
-
-.peca-vestida[src*="SaiaRodadaAzul.png"] {
-  top: 38.5%;
-  width: 42%;
-}
-
-/* --- ACESSÓRIOS (Bolsas apoiadas no ombro direito da imagem) --- */
-.peca-vestida[src*="BolsaAzul.png"],
-.peca-vestida[src*="BolsaRosa.png"] {
-  top: 22%;
-  left: 71%;
-  width: 14%;
-}
 /* ARARA DE PEÇAS */
 .secao-arara {
   background-color: #ffffff;
