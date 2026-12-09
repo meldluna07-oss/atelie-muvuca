@@ -276,6 +276,13 @@ select:focus-visible {
   height: 100%;
   pointer-events: none;
 }
+.status-look {
+  background-color: var(--cor-amarelo-adesivo);
+  padding: 0.75rem 1rem;
+  color: var(--cor-texto);
+  font-size: 0.95rem;
+  text-align: center;
+}
 
 /* Base comum para todas as roupas */
 .peca-vestida {
