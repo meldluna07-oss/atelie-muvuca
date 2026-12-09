@@ -26,9 +26,22 @@
 
 body {
   font-family: var(--fonte-principal);
-  background-color: var(--cor-fundo);
-  color: var(--cor-texto);
+  background-color: #2b4c7e;
+  background-image: url("../assets-img/fundo.png");
+  background-repeat: no repeat; 
+  background-size: 100% auto; 
   line-height: 1.5;
+}
+
+.area-principal > h2,
+.secao-atalhos-home > h2 {
+  display: inline-block;
+  align-self: center;
+  background-color: var(--cor-amarelo-adesivo);
+  color: var(--cor-texto);
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--cor-borda);
+  box-shadow: var(--sombra-pequena);
 }
 
 h1, h2, h3 {
@@ -271,6 +284,216 @@ select:focus-visible {
   transform: translateX(-50%);
   height: auto;
 }
+
+/* CARACTERISTICAS DO AVATAR */
+.secao-caracteristicas {
+  background-color: var(--cor-papel-kraft);
+  padding: 1rem;
+  border: 3px solid var(--cor-borda);
+  box-shadow: var(--sombra-colagem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.grupo-controle-pele {
+  text-align: center;
+}
+
+.botoes-pele-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-pele {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid var(--cor-borda);
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000;
+  transition: transform 0.2s ease;
+}
+
+.btn-pele:hover {
+  transform: scale(1.1);
+}
+
+.pele-clara-1  { background-color: #F0D4CB; }
+.pele-clara-2  { background-color: #EEC3B0; }
+.pele-media-1  { background-color: #CA8F71; }
+.pele-media-2  { background-color: #AB7651; }
+.pele-escura-1 { background-color: #834A2D; }
+.pele-escura-2 { background-color: #45230F; }
+
+.grupo-controle-olhos {
+  text-align: center;
+}
+
+.botoes-olhos-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-olhos {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid var(--cor-borda);
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000;
+  transition: transform 0.2s ease;
+}
+
+.btn-olhos:hover {
+  transform: scale(1.1);
+}
+
+.olhos-azuis  { background-color: #06509A; }
+.olhos-verdes  { background-color: #154200; }
+.olhos-castanhos  { background-color: #481B00; }
+.olhos-acinzentados  { background-color: #342F2C; }
+.olhos-pretos  { background-color: #000000; }
+
+.botoes-cabelo-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-cabelo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid var(--cor-borda);
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000;
+  transition: transform 0.2s ease;
+}
+
+.btn-cabelo:hover {
+  transform: scale(1.1);
+}
+
+.cabelo-loiro  { background-color: #D9B263; }
+.cabelo-castanho  { background-color: #331A0E; }
+.cabelo-preto  { background-color: #000000; }
+.cabelo-ruivo  { background-color: #B44210; }
+.cabelo-vermelho  { background-color: #680011; }
+.cabelo-rosa  { background-color: #CB008A; }
+.cabelo-roxo  { background-color: #8D00CB; }
+.cabelo-azul  { background-color: #0035CB; }
+.cabelo-verde  { background-color: #18C6A6; }
+/* CARACTERISTICAS DO AVATAR */
+.secao-caracteristicas {
+  background-color: var(--cor-papel-kraft);
+  padding: 1rem;
+  border: 3px solid var(--cor-borda);
+  box-shadow: var(--sombra-colagem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.grupo-controle-pele {
+  text-align: center;
+}
+
+.botoes-pele-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-pele {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid var(--cor-borda);
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000;
+  transition: transform 0.2s ease;
+}
+
+.btn-pele:hover {
+  transform: scale(1.1);
+}
+
+.pele-clara-1  { background-color: #F0D4CB; }
+.pele-clara-2  { background-color: #EEC3B0; }
+.pele-media-1  { background-color: #CA8F71; }
+.pele-media-2  { background-color: #AB7651; }
+.pele-escura-1 { background-color: #834A2D; }
+.pele-escura-2 { background-color: #45230F; }
+
+.grupo-controle-olhos {
+  text-align: center;
+}
+
+.botoes-olhos-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-olhos {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid var(--cor-borda);
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000;
+  transition: transform 0.2s ease;
+}
+
+.btn-olhos:hover {
+  transform: scale(1.1);
+}
+
+.olhos-azuis  { background-color: #06509A; }
+.olhos-verdes  { background-color: #154200; }
+.olhos-castanhos  { background-color: #481B00; }
+.olhos-acinzentados  { background-color: #342F2C; }
+.olhos-pretos  { background-color: #000000; }
+
+.botoes-cabelo-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-cabelo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid var(--cor-borda);
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000;
+  transition: transform 0.2s ease;
+}
+
+.btn-cabelo:hover {
+  transform: scale(1.1);
+}
+
+.cabelo-loiro  { background-color: #D9B263; }
+.cabelo-castanho  { background-color: #331A0E; }
+.cabelo-preto  { background-color: #000000; }
+.cabelo-ruivo  { background-color: #B44210; }
+.cabelo-vermelho  { background-color: #680011; }
+.cabelo-rosa  { background-color: #CB008A; }
+.cabelo-roxo  { background-color: #8D00CB; }
+.cabelo-azul  { background-color: #0035CB; }
+.cabelo-verde  { background-color: #18C6A6; }
+
 
 /* --- PARTES DE CIMA (Ajustadas por modelagem) --- */
 /* Regata sem mangas (mais estreita, só largura do tronco) */
