@@ -49,6 +49,10 @@ h1, h2, h3 {
   letter-spacing: -0.5px;
 }
 
+a {
+  color: var(--cor-rosa-y2k);
+}
+
 a:focus-visible,
 button:focus-visible,
 select:focus-visible {
