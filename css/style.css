@@ -1,0 +1,637 @@
+/* ==========================================================================
+   1. VARIÁVEIS E BASE (ATELIÊ MUVUCA - COLAGEM Y2K)
+   ========================================================================== */
+:root {
+  --cor-primaria: #6c3483;
+  --cor-primaria-escura: #4a235a;
+  --cor-rosa-y2k: #ff6b8b;
+  --cor-rosa-escuro: #c0395b;
+  --cor-papel-kraft: #f4ecd8;
+  --cor-amarelo-adesivo: #f7f06d;
+  --cor-fundo: #fafafa;
+  --cor-texto: #1a252f;
+  --cor-borda: #1a252f;
+  --sombra-pequena: 2px 2px 0px var(--cor-borda);
+  --sombra-media: 3px 3px 0px var(--cor-borda);
+  --sombra-colagem: 4px 4px 0px var(--cor-borda);
+  --fonte-titulo: 'Courier New', Courier, monospace;
+  --fonte-principal: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fonte-principal);
+  background-color: #2b4c7e;
+  background-image: url("../assets-img/fundo.png");
+  background-repeat: no repeat; 
+  background-size: 100% auto; 
+  line-height: 1.5;
+}
+
+.area-principal > h2,
+.secao-atalhos-home > h2 {
+  display: inline-block;
+  align-self: center;
+  background-color: var(--cor-amarelo-adesivo);
+  color: var(--cor-texto);
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--cor-borda);
+  box-shadow: var(--sombra-pequena);
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  letter-spacing: -0.5px;
+}
+
+a {
+  color: var(--cor-rosa-y2k);
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px dashed var(--cor-primaria);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO, NAVEGAÇÃO E RODAPÉ
+   ========================================================================== */
+.area-cabecalho {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  border-bottom: 3px solid var(--cor-borda);
+}
+
+.menu-atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  list-style: none;
+  background-color: var(--cor-amarelo-adesivo);
+  border-bottom: 3px solid var(--cor-borda);
+  padding: 0.25rem;
+}
+
+.btn-atalho {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  color: var(--cor-texto);
+  font-weight: bold;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+
+.btn-atalho:hover {
+  background-color: #ffffff;
+  border-color: var(--cor-borda);
+}
+
+.btn-atalho.ativo {
+  background-color: var(--cor-rosa-y2k);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}
+
+.area-rodape {
+  text-align: center;
+  padding: 1.25rem 1rem;
+  margin-top: 2rem;
+  background-color: var(--cor-papel-kraft);
+  border-top: 3px solid var(--cor-borda);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   3. LAYOUT PRINCIPAL (MOBILE-FIRST)
+   ========================================================================== */
+.area-principal {
+  max-width: 520px;
+  margin: 1.25rem auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ==========================================================================
+   4. PÁGINA INICIAL (HOME)
+   ========================================================================== */
+.card-apresentacao {
+  background-color: var(--cor-papel-kraft);
+  padding: 1.25rem;
+  border: 3px solid var(--cor-borda);
+  box-shadow: var(--sombra-colagem);
+  text-align: center;
+}
+
+.subtitulo-atelie {
+  font-weight: bold;
+  color: var(--cor-primaria-escura);
+  font-size: 0.95rem;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.moldura-foto-destaque {
+  margin: 1rem 0;
+  border: 3px solid var(--cor-borda);
+  background-color: #ffffff;
+  padding: 0.5rem;
+  box-shadow: var(--sombra-media);
+}
+
+.moldura-foto-destaque img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.moldura-foto-destaque figcaption {
+  font-size: 0.85rem;
+  color: #333333;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+.texto-manifesto {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.info-visita {
+  margin-top: 1rem;
+  padding: 0.85rem;
+  background-color: #ffffff;
+  border: 2px dashed var(--cor-primaria);
+  text-align: left;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.secao-atalhos-home {
+  text-align: center;
+}
+
+.grade-cards-home {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.card-home-y2k {
+  background-color: #ffffff;
+  border: 3px solid var(--cor-borda);
+  box-shadow: var(--sombra-colagem);
+  padding: 1.2rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-home-y2k h3 {
+  color: var(--cor-primaria);
+  margin-bottom: 0.5rem;
+}
+
+.btn-acao-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: 0.9rem;
+  padding: 0.5rem 1.1rem;
+  background-color: var(--cor-rosa-y2k);
+  color: var(--cor-texto);
+  font-weight: bold;
+  text-decoration: none;
+  border: 2px solid var(--cor-borda);
+  box-shadow: var(--sombra-pequena);
+}
+
+.btn-acao-home:hover {
+  background-color: var(--cor-amarelo-adesivo);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--sombra-colagem);
+}
+
+/* ==========================================================================
+   5. PROVADOR VIRTUAL (AVATAR CENTRALIZADO E CAMADAS DE ROUPA)
+   ========================================================================== */
+.instrucao-provador {
+  background-color: var(--cor-papel-kraft);
+  padding: 0.75rem 1rem;
+  border: 2px dashed var(--cor-primaria);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.secao-provador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+}
+
+.stage-manequim {
+  position: relative;
+  width: 320px;
+  height: 500px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 3px dashed var(--cor-primaria);
+  box-shadow: var(--sombra-colagem);
+  overflow: hidden;
+}
+
+.camada-base,
+.camada-sobreposta,
+.camada-sobreposta img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.camada-sobreposta {
+  pointer-events: none;
+}
+
+.z-corpo        { z-index: 1; }
+.z-bottom       { z-index: 2; }
+.z-top          { z-index: 3; }
+.z-sobreposicao { z-index: 4; }
+.z-acessorio    { z-index: 5; }
+
+.status-look {
+  background-color: var(--cor-amarelo-adesivo);
+  padding: 0.75rem 1rem;
+  color: var(--cor-texto);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* CARACTERISTICAS DO AVATAR */
+.secao-caracteristicas {
+  background-color: var(--cor-papel-kraft);
+  padding: 1rem;
+  border: 3px solid var(--cor-borda);
+  box-shadow: var(--sombra-colagem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.grupo-controle-pele {
+  text-align: center;
+}
+
+.botoes-pele-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-pele {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid var(--cor-borda);
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000;
+  transition: transform 0.2s ease;
+}
+
+.btn-pele:hover {
+  transform: scale(1.1);
+}
+
+.pele-clara-1  { background-color: #F0D4CB; }
+.pele-clara-2  { background-color: #EEC3B0; }
+.pele-media-1  { background-color: #CA8F71; }
+.pele-media-2  { background-color: #AB7651; }
+.pele-escura-1 { background-color: #834A2D; }
+.pele-escura-2 { background-color: #45230F; }
+
+.grupo-controle-olhos {
+  text-align: center;
+}
+
+.botoes-olhos-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-olhos {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid var(--cor-borda);
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000;
+  transition: transform 0.2s ease;
+}
+
+.btn-olhos:hover {
+  transform: scale(1.1);
+}
+
+.olhos-azuis  { background-color: #06509A; }
+.olhos-verdes  { background-color: #154200; }
+.olhos-castanhos  { background-color: #481B00; }
+.olhos-acinzentados  { background-color: #342F2C; }
+.olhos-pretos  { background-color: #000000; }
+
+.botoes-cabelo-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-cabelo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid var(--cor-borda);
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000;
+  transition: transform 0.2s ease;
+}
+
+.btn-cabelo:hover {
+  transform: scale(1.1);
+}
+
+.cabelo-loiro  { background-color: #D9B263; }
+.cabelo-castanho  { background-color: #331A0E; }
+.cabelo-preto  { background-color: #000000; }
+.cabelo-ruivo  { background-color: #B44210; }
+.cabelo-vermelho  { background-color: #680011; }
+.cabelo-rosa  { background-color: #CB008A; }
+.cabelo-roxo  { background-color: #8D00CB; }
+.cabelo-azul  { background-color: #0035CB; }
+.cabelo-verde  { background-color: #18C6A6; }
+
+/* ARARA DE PEÇAS */
+.secao-arara {
+  background-color: #ffffff;
+  padding: 1.25rem;
+  border: 3px solid var(--cor-borda);
+  box-shadow: var(--sombra-colagem);
+  text-align: center;
+}
+
+.subtitulo-categoria {
+  font-family: var(--fonte-titulo);
+  color: var(--cor-primaria-escura);
+  margin-top: 1.25rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px dashed var(--cor-primaria);
+  text-align: left;
+  font-size: 1rem;
+}
+
+.grade-pecas-wireframe {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 0.85rem 0;
+}
+
+.card-item-clique {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 108px;
+  padding: 0.6rem 0.4rem;
+  font-family: var(--fonte-principal);
+  color: var(--cor-texto);
+  background-color: var(--cor-papel-kraft);
+  border: 2px solid var(--cor-borda);
+  box-shadow: var(--sombra-media);
+  cursor: pointer;
+}
+
+.card-item-clique:hover {
+  background-color: var(--cor-amarelo-adesivo);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--sombra-colagem);
+}
+
+.card-item-clique.selecionado {
+  border-color: var(--cor-rosa-escuro);
+  background-color: #ffd6e0;
+}
+
+.preview-peca {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
+.card-item-clique span {
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-top: 0.35rem;
+}
+
+.btn-limpar {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 0.75rem;
+  padding: 0.65rem;
+  background-color: var(--cor-rosa-y2k);
+  color: var(--cor-texto);
+  font-family: var(--fonte-principal);
+  font-size: 0.95rem;
+  font-weight: bold;
+  border: 2px solid var(--cor-borda);
+  box-shadow: var(--sombra-pequena);
+  cursor: pointer;
+}
+
+.btn-limpar:hover {
+  background-color: var(--cor-amarelo-adesivo);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--sombra-colagem);
+}
+
+/* ==========================================================================
+   6. GALERIA POLAROID (CARROSSEL HORIZONTAL)
+   ========================================================================== */
+.secao-cabecalho-galeria {
+  text-align: center;
+  background-color: var(--cor-papel-kraft);
+  padding: 1rem;
+  border: 2px dashed var(--cor-primaria);
+}
+
+.container-carrossel-netflix {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.feed-horizontal {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 1.25rem 0.75rem;
+  scrollbar-width: none;
+}
+
+.feed-horizontal::-webkit-scrollbar {
+  display: none;
+}
+
+.card-polaroid-item {
+  flex: 0 0 240px;
+  scroll-snap-align: center;
+  position: relative;
+  background-color: #ffffff;
+  border: 2px solid var(--cor-borda);
+  padding: 0.75rem 0.75rem 1.5rem 0.75rem;
+  box-shadow: var(--sombra-colagem);
+  text-align: center;
+  transform: rotate(1.5deg);
+}
+
+.card-polaroid-item.rotacao-inversa {
+  transform: rotate(-2deg);
+}
+
+.card-polaroid-item:hover {
+  transform: scale(1.03) rotate(0deg);
+}
+
+.card-polaroid-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border: 1px solid #cccccc;
+}
+
+.card-polaroid-item figcaption {
+  font-weight: bold;
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
+  color: var(--cor-texto);
+}
+
+.seta-carrossel {
+  background-color: var(--cor-rosa-y2k);
+  color: var(--cor-texto);
+  border: 2px solid var(--cor-borda);
+  box-shadow: var(--sombra-pequena);
+  font-size: 2rem;
+  font-weight: bold;
+  min-width: 44px;
+  height: 52px;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.seta-carrossel:hover:not(:disabled) {
+  background-color: var(--cor-amarelo-adesivo);
+  transform: scale(1.05);
+}
+
+.seta-carrossel:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.seta-esquerda {
+  margin-right: -12px;
+}
+
+.seta-direita {
+  margin-left: -12px;
+}
+
+.fitinha-adesiva {
+  position: absolute;
+  top: -10px;
+  left: 35%;
+  width: 60px;
+  height: 20px;
+  background-color: rgba(247, 240, 109, 0.85);
+  border: 1px dashed #b2a926;
+  transform: rotate(-4deg);
+}
+
+/* ==========================================================================
+   7. PREFERÊNCIA DE MOVIMENTO REDUZIDO E MEDIA QUERIES RESPONSIVAS
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .feed-horizontal {
+    scroll-behavior: smooth;
+  }
+
+  .btn-atalho,
+  .btn-acao-home,
+  .card-item-clique,
+  .btn-limpar,
+  .card-polaroid-item,
+  .seta-carrossel {
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+}
+
+@media (min-width: 600px) {
+  .grade-pecas-wireframe {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .area-principal {
+    max-width: 820px;
+    padding: 1.5rem 2rem;
+  }
+
+  .grade-cards-home {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stage-manequim {
+    width: 400px;
+    height: 625px;
+  }
+
+  .grade-pecas-wireframe {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
