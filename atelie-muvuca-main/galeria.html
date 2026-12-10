@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galeria do Acervo Têxtil e Espaço Físico do Ateliê Muvuca da UTFPR">
+  <title>Ateliê Muvuca - Galeria do Acervo</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/carrossel.js" defer></script>
+</head>
+<body>
+
+  <header class="area-cabecalho">
+    <div class="logo-container">
+      <img alt="Logomarca do Ateliê Muvuca" class="logo-atelie" src="assets-img/LogoMuvuca.png">
+      <p>Galeria do Acervo &amp; Espaço Físico — UTFPR</p>
+    </div>
+  </header>
+
+  <nav class="area-navegacao" aria-label="Navegação Principal">
+    <ul class="menu-atalhos">
+      <li><a href="index.html" class="btn-atalho">Início</a></li>
+      <li><a href="provador.html" class="btn-atalho">Provador Virtual</a></li>
+      <li><a href="galeria.html" class="btn-atalho ativo" aria-current="page">Galeria do Acervo</a></li>
+    </ul>
+  </nav>
+
+  <main class="area-principal">
+    
+    <section class="secao-cabecalho-galeria">
+      <h1>Acervo Cultural &amp; Espaço Muvuca</h1>
+      <p>Deslize para o lado ou use as setas laterais para navegar pelas roupas criadas para desfile e pelo espaço físico do ateliê!</p>
+    </section>
+
+    <section class="container-carrossel-netflix" aria-label="Carrossel de Fotos do Acervo">
+      
+            <button type="button" class="seta-carrossel seta-esquerda" id="btnSetaEsq" aria-label="Rolar para esquerda">&lsaquo;</button>
+      
+      <div class="feed-horizontal" id="feedGaleria">
+        
+        <figure class="card-polaroid-item">
+          <div class="fitinha-adesiva" aria-hidden="true"></div>
+          <img src="assets-img/galeria/CroquisSeMinhaRoupa.png" alt="Crôquis da oficina 'Se Minha Roupa Falasse' ministrada">
+          <figcaption>Crôquis da oficina "<strong>Se Minha Roupa Falasse</strong>" ministrada por Bruna Vale</figcaption>
+        </figure>
+
+        <figure class="card-polaroid-item rotacao-inversa">
+          <div class="fitinha-adesiva" aria-hidden="true"></div>
+          <img src="assets-img/galeria/MaquinaTrico.png" alt="Máquina de tricô">
+          <figcaption>Máquina de Tricô do ateliê</figcaption>
+        </figure>
+
+        <figure class="card-polaroid-item">
+          <div class="fitinha-adesiva" aria-hidden="true"></div>
+          <img src="assets-img/galeria/BancadaAtelie.png" alt="Mesa de corte e modelagem com réguas de madeira e moldes de costura na Sala CB-006">
+          <figcaption>Bancada de Modelagem (CB-006)</figcaption>
+        </figure>
+
+        <figure class="card-polaroid-item rotacao-inversa">
+          <div class="fitinha-adesiva" aria-hidden="true"></div>
+          <img src="assets-img/galeria/ManequinsAtelie.png" alt="Manequins com peças de roupas produzidas no ateliê penduradas em cabides">
+          <figcaption>Manequins com Peças do Desfile</figcaption>
+        </figure>
+
+        <figure class="card-polaroid-item">
+          <div class="fitinha-adesiva" aria-hidden="true"></div>
+          <img src="assets-img/galeria/LookAzulDesfile.jpg" alt="Look de camisa cropped e saia com estrelas em desfile na UTFPR">
+          <figcaption>Look em Desfile com Orquestra</figcaption>
+        </figure>
+
+        <figure class="card-polaroid-item">
+          <div class="fitinha-adesiva" aria-hidden="true"></div>
+          <img src="assets-img/galeria/LookBrancoDesfile.jpg" alt="Look de top de amarração e calça em desfile na UTFPR">
+          <figcaption>Look em Desfile com Orquestra</figcaption>
+        </figure>
+
+        <figure class="card-polaroid-item">
+          <div class="fitinha-adesiva" aria-hidden="true"></div>
+          <img src="assets-img/galeria/LookSpikesDesfile.png" alt="Look de jaqueta com capuz em desfile na UTFPR">
+          <figcaption>Look em Desfile com Orquestra</figcaption>
+        </figure>
+
+        <figure class="card-polaroid-item">
+          <div class="fitinha-adesiva" aria-hidden="true"></div>
+          <img src="assets-img/galeria/LookColchaDesfile.jpg" alt="Look de colcha de tricô em desfile na UTFPR">
+          <figcaption>Look em Desfile com Orquestra</figcaption>
+        </figure>
+
+        <figure class="card-polaroid-item">
+          <div class="fitinha-adesiva" aria-hidden="true"></div>
+          <img src="assets-img/galeria/DesfileOrquestra.png" alt="Modelos e designers em desfile na UTFPR">
+          <figcaption>Participantes do Desfile com Orquestra</figcaption>
+        </figure>
+
+      </div>
+
+      <button type="button" class="seta-carrossel seta-direita" id="btnSetaDir" aria-label="Rolar para direita">&rsaquo;</button>
+
+    </section>
+
+  </main>
+
+  <footer class="area-rodape">
+    <p>&copy; 2026 Ateliê Muvuca — UTFPR Campus Curitiba. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Provador Virtual Interativo do Ateliê Muvuca - UTFPR">
+  <title>Ateliê Muvuca - Provador Virtual</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/avatar.js" defer></script>
+  <script src="js/provador.js" defer></script>
+</head>
+<body>
+
+  <header class="area-cabecalho">
+    <div class="logo-container">
+      <img alt="Logomarca do Ateliê Muvuca" class="logo-atelie" src="assets-img/LogoMuvuca.png">
+      <p>Provador Virtual Interativo — UTFPR</p>
+    </div>
+  </header>
+
+  <nav class="area-navegacao" aria-label="Navegação Principal">
+    <ul class="menu-atalhos">
+      <li><a href="index.html" class="btn-atalho">Início</a></li>
+      <li><a href="provador.html" class="btn-atalho ativo" aria-current="page">Provador Virtual</a></li>
+      <li><a href="galeria.html" class="btn-atalho">Galeria do Acervo</a></li>
+    </ul>
+  </nav>
+
+  <main class="area-principal area-provador-central">
+
+    <h1>Monte seu Visual no Ateliê</h1>
+    <p class="instrucao-provador">Selecione as peças do acervo abaixo para vestir ou remover do avatar. Você pode combinar parte de cima, parte de baixo, kimono e bolsa.</p>
+
+    <!-- Palco centralizado do avatar -->
+    <section class="secao-provador" aria-label="Manequim Virtual">
+      <div class="stage-manequim" id="stageManequim">
+        <object id="avatarSvgObj" data="assets-img-provador/avatar.svg" type="image/svg+xml" aria-label="Avatar base do provador virtual do Ateliê Muvuca" class="camada-base z-corpo"></object>
+        <!--<img src="assets-img-provador/avatar.svg" alt="Avatar base do provador virtual do Ateliê Muvuca" class="camada-base z-corpo">-->
+        <div id="camadaBottom" class="camada-sobreposta z-bottom"></div>
+        <div id="camadaTop" class="camada-sobreposta z-top"></div>
+        <div id="camadaSobreposicao" class="camada-sobreposta z-sobreposicao"></div>
+        <div id="camadaAcessorio" class="camada-sobreposta z-acessorio"></div>
+      </div>
+
+      <p id="descricaoLookStatus" class="status-look" role="status" aria-live="polite">Avatar pronto | Selecione uma peça para vestir!</p>
+    </section>
+
+      <!-- Sessão caracteristicas do avatar -->
+    <section class="secao-caracteristicas">
+      <h2>Características do Avatar</h2>
+
+      <div class="grupo-controle-pele">
+        <p><strong>Tom de Pele:</strong></p>
+        <div class="botoes-pele-grid">
+          <button type="button" class="btn-pele pele-clara-1" data-cor-base="#F0D4CB" data-cor-sombras="#C69C91" data-cor-linhas="#735147" data-nome="Clara1" aria-label="Pele Clara 1"></button>
+          <button type="button" class="btn-pele pele-clara-2" data-cor-base="#EEC3B0" data-cor-sombras="#D38D6D" data-cor-linhas="#AD5831" data-nome="Clara2" aria-label="Pele Clara 2"></button>
+          <button type="button" class="btn-pele pele-media-1" data-cor-base="#CA8F71" data-cor-sombras="#8E5242" data-cor-linhas="#723D2F" data-nome="Média1" aria-label="Pele Média 1"></button>
+          <button type="button" class="btn-pele pele-media-2" data-cor-base="#AB7651" data-cor-sombras="#8E5242" data-cor-linhas="#402016" data-nome="Média2" aria-label="Pele Média 2"></button>
+          <button type="button" class="btn-pele pele-escura-1" data-cor-base="#834A2D" data-cor-sombras="#41231B" data-cor-linhas="#231C1A" data-nome="Escura1" aria-label="Pele Escura 1"></button>
+          <button type="button" class="btn-pele pele-escura-2" data-cor-base="#45230F" data-cor-sombras="#1B0900" data-cor-linhas="#000000" data-nome="Escura2" aria-label="Pele Escura 2"></button>
+        </div>
+      </div>
+
+      <div class="grupo-controle-olhos">
+        <p><strong>Cor dos olhos:</strong></p>
+        <div class="botoes-olhos-grid">
+          <button type="button" class="btn-olhos olhos-azuis" data-cor="#06509A" data-nome="Azul" aria-label="Olhos Azuis"></button>
+          <button type="button" class="btn-olhos olhos-verdes" data-cor="#154200" data-nome="Verde" aria-label="Olhos Verdes"></button>
+          <button type="button" class="btn-olhos olhos-castanhos" data-cor="#481B00" data-nome="Castanho" aria-label="Olhos Castanhos"></button>
+          <button type="button" class="btn-olhos olhos-acinzentados" data-cor="#342F2C" data-nome="Cinza" aria-label="Olhos Acinzentados"></button>
+          <button type="button" class="btn-olhos olhos-pretos" data-cor="#000000" data-nome="Preto" aria-label="Olhos Pretos"></button>
+        </div>
+      </div>
+
+      <div class="grupo-controle-cabelo">
+        <p><strong>Cor do Cabelo:</strong></p>
+        <div class="botoes-cabelo-grid">
+          <button type="button" class="btn-cabelo cabelo-preto" data-cor="#000000" data-nome="Preto" aria-label="Cabelo Preto"></button>
+          <button type="button" class="btn-cabelo cabelo-castanho" data-cor="#331A0E" data-nome="Castanho" aria-label="Cabelo Castanho"></button>
+          <button type="button" class="btn-cabelo cabelo-loiro" data-cor="#D9B263" data-nome="Loiro" aria-label="Cabelo Loiro"></button>
+          <button type="button" class="btn-cabelo cabelo-ruivo" data-cor="#B44210" data-nome="Ruivo" aria-label="Cabelo Ruivo"></button>
+          <button type="button" class="btn-cabelo cabelo-vermelho" data-cor="#680011" data-nome="Vermelho" aria-label="Cabelo Vermelho"></button>
+          <button type="button" class="btn-cabelo cabelo-rosa" data-cor="#CB008A" data-nome="Rosa" aria-label="Cabelo Rosa"></button>
+          <button type="button" class="btn-cabelo cabelo-roxo" data-cor="#8D00CB" data-nome="Roxo" aria-label="Cabelo Roxo"></button>
+          <button type="button" class="btn-cabelo cabelo-azul" data-cor="#0035CB" data-nome="Azul" aria-label="Cabelo Azul"></button>
+          <button type="button" class="btn-cabelo cabelo-verde" data-cor="#18C6A6" data-nome="Verde" aria-label="Cabelo Verde"></button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Arara cim as 15 peças reais -->
+    <section class="secao-arara">
+      <h2>Acervo de Peças (Clique ou pressione Enter para vestir)</h2>
+
+      <h3 class="subtitulo-categoria">Partes de Cima &amp; Sobreposição</h3>
+      <div class="grade-pecas-wireframe">
+
+        <button type="button" class="card-item-clique" data-nome="Top Azul Amarrado" data-tipo="top" data-arquivo="TopAzulAmarrado.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/TopAzulAmarrado.png" alt="" class="preview-peca">
+          <span>Top Amarrado</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Top Azul Desamarrado" data-tipo="top" data-arquivo="TopAzulDesamarrado.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/TopAzulDesamarrado.png" alt="" class="preview-peca">
+          <span>Top Desamarrado</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Top Azul Soltinho" data-tipo="top" data-arquivo="TopAzulSoltinho.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/TopAzulSoltinho.png" alt="" class="preview-peca">
+          <span>Top Soltinho</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Regata de Alcinha" data-tipo="top" data-arquivo="RegataAlcinha.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/RegataAlcinha.png" alt="" class="preview-peca">
+          <span>Regata Alcinha</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Camiseta de Renda" data-tipo="top" data-arquivo="CamisetaRenda.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/CamisetaRenda.png" alt="" class="preview-peca">
+          <span>Camiseta Renda</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Camisa Azul e Amarela" data-tipo="top" data-arquivo="CamisaAzuleAmarela.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/CamisaAzuleAmarela.png" alt="" class="preview-peca">
+          <span>Camisa Azul/Amarela</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Camisa Gola Frufru" data-tipo="top" data-arquivo="CamisaGolaFrufru.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/CamisaGolaFrufru.png" alt="" class="preview-peca">
+          <span>Camisa Frufru</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Camisa Preta" data-tipo="top" data-arquivo="CamisaPreta.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/CamisaPreta.png" alt="" class="preview-peca">
+          <span>Camisa Preta</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Kimono Verde" data-tipo="sobreposicao" data-arquivo="KimonoVerde.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/KimonoVerde.png" alt="" class="preview-peca">
+          <span>Kimono Verde</span>
+        </button>
+
+      </div>
+
+      <h3 class="subtitulo-categoria">Partes de Baixo</h3>
+      <div class="grade-pecas-wireframe">
+
+        <button type="button" class="card-item-clique" data-nome="Bermudão" data-tipo="bottom" data-arquivo="Bermudao.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/Bermudao.png" alt="" class="preview-peca">
+          <span>Bermudão</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Saia Azul e Amarela" data-tipo="bottom" data-arquivo="SaiaAzuleAmarela.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/SaiaAzuleAmarela.png" alt="" class="preview-peca">
+          <span>Saia Azul/Amarela</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Saia de Babado" data-tipo="bottom" data-arquivo="SaiaBabado.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/SaiaBabado.png" alt="" class="preview-peca">
+          <span>Saia Babado</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Saia Rodada Azul" data-tipo="bottom" data-arquivo="SaiaRodadaAzul.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/SaiaRodadaAzul.png" alt="" class="preview-peca">
+          <span>Saia Rodada Azul</span>
+        </button>
+
+      </div>
+
+      <h3 class="subtitulo-categoria">Acessórios</h3>
+      <div class="grade-pecas-wireframe">
+
+        <button type="button" class="card-item-clique" data-nome="Bolsa Azul" data-tipo="acessorio" data-arquivo="BolsaAzul.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/BolsaAzul.png" alt="" class="preview-peca">
+          <span>Bolsa Azul</span>
+        </button>
+
+        <button type="button" class="card-item-clique" data-nome="Bolsa Rosa" data-tipo="acessorio" data-arquivo="BolsaRosa.png" aria-pressed="false">
+          <img src="assets-img-provador/RoupasIcones/BolsaRosa.png" alt="" class="preview-peca">
+          <span>Bolsa Rosa</span>
+        </button>
+
+      </div>
+
+      <button type="button" id="btnLimparStage" class="btn-limpar">Remover Todas as Peças</button>
+    </section>
+
+  </main>
+
+  <footer class="area-rodape">
+    <p>&copy; 2026 Ateliê Muvuca — UTFPR Campus Curitiba. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
